@@ -4,21 +4,15 @@ A Home Assistant integration that reads an XMLTV guide, matches programs against
 user-defined rules, and provides dashboard buttons to tune compatible media
 players (Roku OTA tuning is the initial tested target).
 
-## Version 0.4.1
+## Version 0.4.8
 
-### New
+### Features
 - Form-based rule manager: add, edit, and delete rules without pipe-delimited text.
 - Home Assistant label selector on each rule.
 - Stable rule IDs and label IDs exposed with matched programs.
 - Bundled Lovelace custom card served by the integration.
 - Card supports selecting a program sensor and target media player, displaying
   matching programs, countdowns, and tapping to tune.
-
-### Upgrade from 0.2.x
-Replace the existing integration folder with this release and restart Home
-Assistant. Existing pipe-delimited rules are converted when the options flow is
-opened; save the options to persist the structured representation. Your XMLTV
-source URL is retained.
 
 ## Configure rules
 
@@ -103,7 +97,3 @@ data:
 - Channel selection depends on the target media player's support for the
   Home Assistant `channel` media type.
 
-
-### Dashboard card filters (0.4.2)
-
-The card editor provides multi-select checkboxes for configured program rules and Home Assistant labels. Rule names are shown to users while stable rule IDs are stored in the dashboard configuration. Leave all rules or labels unchecked to omit that filter.
