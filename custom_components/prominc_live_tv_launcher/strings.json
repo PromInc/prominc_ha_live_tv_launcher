@@ -1,0 +1,68 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect an XMLTV guide",
+        "description": "Enter the direct XMLTV guide URL.",
+        "data": {
+          "url": "XMLTV URL",
+          "name": "Name"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to download or parse this XMLTV guide.",
+      "invalid_rule": "Check the rule name, pattern, matching method, and look-ahead."
+    },
+    "abort": {
+      "already_configured": "This guide URL is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "menu": {
+        "title": "Program matching rules",
+        "menu_options": {
+          "add_rule": "Add a rule",
+          "edit_rule": "Edit a rule",
+          "delete_rule": "Delete a rule",
+          "finish": "Save changes"
+        }
+      },
+      "add_rule": {
+        "title": "Add program rule",
+        "data": {
+          "name": "Rule name",
+          "pattern": "Search text or regular expression",
+          "field": "Search in",
+          "match": "Match method",
+          "hours_ahead": "Look-ahead hours",
+          "labels": "Home Assistant labels"
+        }
+      },
+      "edit_rule": {
+        "title": "Choose rule to edit",
+        "data": {
+          "rule": "Rule"
+        }
+      },
+      "edit_rule_details": {
+        "title": "Edit program rule",
+        "data": {
+          "name": "Rule name",
+          "pattern": "Search text or regular expression",
+          "field": "Search in",
+          "match": "Match method",
+          "hours_ahead": "Look-ahead hours",
+          "labels": "Home Assistant labels"
+        }
+      },
+      "delete_rule": {
+        "title": "Choose rule to delete",
+        "data": {
+          "rule": "Rule"
+        }
+      }
+    }
+  }
+}

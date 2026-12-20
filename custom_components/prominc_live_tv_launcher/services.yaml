@@ -1,0 +1,39 @@
+search_program:
+  name: Search programmes
+  description: Search programme titles in the loaded XMLTV guide.
+  fields:
+    title:
+      name: Title
+      required: true
+      selector:
+        text:
+    regex:
+      name: Regular expression
+      default: false
+      selector:
+        boolean:
+    hours_ahead:
+      name: Hours ahead
+      default: 48
+      selector:
+        number:
+          min: 1
+          max: 336
+          mode: box
+
+tune_channel:
+  name: Tune OTA channel
+  description: Tune a Roku TV to an over-the-air channel number.
+  fields:
+    entity_id:
+      name: Roku media player
+      required: true
+      selector:
+        entity:
+          domain: media_player
+    channel:
+      name: OTA channel
+      required: true
+      example: "4.1"
+      selector:
+        text:
