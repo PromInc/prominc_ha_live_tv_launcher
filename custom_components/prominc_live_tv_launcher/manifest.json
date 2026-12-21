@@ -3,10 +3,10 @@
   "name": "PromInc Live TV Launcher",
   "codeowners": [],
   "config_flow": true,
-  "documentation": "https://github.com/PromInc/prominc_live_tv_launcher",
+  "documentation": "https://github.com/PromInc/prominc_ha_live_tv_launcher",
   "iot_class": "cloud_polling",
   "requirements": [],
-  "version": "0.4.8",
+  "version": "0.4.9",
   "dependencies": [
     "frontend",
     "http"
