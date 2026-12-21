@@ -73,8 +73,10 @@ async def async_fetch_guide(session, url: str, hass) -> dict:
     cached = await store.async_load() or {}
     now = dt_util.utcnow()
     cached_xml = cached.get("xml")
-    last_attempt = dt_util.parse_datetime(cached.get("last_attempt"))
-    last_success = dt_util.parse_datetime(cached.get("fetched_at"))
+    last_attempt_value = cached.get("last_attempt")
+    last_success_value = cached.get("fetched_at")
+    last_attempt = dt_util.parse_datetime(last_attempt_value) if isinstance(last_attempt_value, str) else None
+    last_success = dt_util.parse_datetime(last_success_value) if isinstance(last_success_value, str) else None
 
     if cached_xml and last_success and now - last_success < _CACHE_TTL:
         return _parse_xmltv(cached_xml, hass)
