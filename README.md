@@ -4,15 +4,30 @@ A Home Assistant integration that reads an XMLTV guide, matches programs against
 user-defined rules, and provides dashboard buttons to tune compatible media
 players (Roku OTA tuning is the initial tested target).
 
-## Version 0.4.8
+## Version 0.4.9
 
 ### Features
 - Form-based rule manager: add, edit, and delete rules without pipe-delimited text.
 - Home Assistant label selector on each rule.
 - Stable rule IDs and label IDs exposed with matched programs.
-- Bundled Lovelace custom card served by the integration.
+- Bundled Lovelace custom card, automatically registered for Storage-mode dashboards.
 - Card supports selecting a program sensor and target media player, displaying
-  matching programs, countdowns, and tapping to tune.
+  matching programs, descriptions, countdowns, and tuning actions.
+- Persistent XMLTV caching with a 24-hour per-URL download limit.
+
+## XMLTV downloads and caching
+
+The integration stores the last successfully downloaded XMLTV document in
+Home Assistant's `.storage` directory. Entries configured with the same URL
+share this cache. The integration checks the cache hourly but makes no more than
+one network download attempt per 24 hours for that URL, including across
+Home Assistant restarts. A failed request (including HTTP 429) leaves the last
+known-good guide available. The 24-hour window is measured from the last
+download attempt; a successful response updates the cache timestamp.
+
+The initial setup flow validates the URL by fetching it, which also populates
+the shared cache. The subsequent coordinator startup reuses that cache rather
+than downloading the same file again.
 
 ## Configure rules
 
@@ -28,15 +43,12 @@ Use Add rule, Edit rule, and Delete rule. Each rule has:
 
 ## Dashboard card
 
-The integration bundles and serves its Lovelace card, and automatically registers
-the JavaScript module in Home Assistant's Storage-mode dashboard resource list.
-After installing/upgrading the integration and restarting Home Assistant, refresh
-the browser and add **PromInc Live TV Launcher** from the dashboard card picker.
-No separate card installation or manual resource registration is needed in the
-default Storage-mode setup.
+After installing/upgrading and restarting Home Assistant, refresh the browser
+and add **PromInc Live TV Launcher** from the dashboard card picker.
+No separate card installation or manual resource registration is needed for
+Storage-mode dashboards.
 
-For YAML resource mode, Home Assistant makes resources read-only. Add this to
-your dashboard resources configuration instead:
+For YAML resource mode, add:
 
 ```yaml
 resources:
@@ -44,7 +56,7 @@ resources:
     type: module
 ```
 
-Example card configuration:
+Example card:
 
 ```yaml
 type: custom:prominc-live-tv-launcher
@@ -57,17 +69,11 @@ show_live: true
 show_upcoming: true
 ```
 
-The card editor provides selectors for the program sensor and media player.
-Rule IDs and label IDs can be used for filtering; leave them empty to show all
-matched programs. Rule IDs and labels are exposed in the sensor program attributes.
+## Compatibility
 
-## Compatibility and media players
-
-Tuning uses the integration's `tune_channel` action, which delegates to Home
-Assistant's native `media_player.play_media` with content type `channel`.
+Tuning uses `media_player.play_media` with content type `channel`.
 Roku OTA tuning is the tested target. Other media players may work if their
-Home Assistant integration implements channel playback. Cable boxes, streaming
-apps, and devices that do not support channel playback are not guaranteed.
+Home Assistant integration supports channel playback.
 
 ## Existing actions
 
@@ -85,15 +91,4 @@ data:
   entity_id: media_player.living_room_tv
   channel: "4.1"
 ```
-
-## Known limitations of 0.4.1
-
-- Automatic resource registration is supported for Storage-mode dashboards.
-  YAML resource mode still requires a manual resource entry.
-- Card filtering uses rule IDs and label IDs. The initial editor does not yet
-  offer a dynamic multi-select of rule names/labels.
-- Countdown refreshes when the card rerenders; Home Assistant state updates
-  trigger rerender, but a dedicated per-minute timer is a future refinement.
-- Channel selection depends on the target media player's support for the
-  Home Assistant `channel` media type.
 
