@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
-_XMLTV_TIME = re.compile(r"^(\\d{14})(?:\\s+([+-]\\d{4}))?$")
+_XMLTV_TIME = re.compile(r"^(\d{14})(?:\s+([+-]\d{4}))?$")
 _CACHE_VERSION = 1
 _CACHE_TTL = timedelta(hours=24)
 
